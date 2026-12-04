@@ -1,0 +1,48 @@
+# News Ticker feed list
+#
+#   [Category]                 starts a category (its color/label is set
+#                              in CATEGORY_STYLE in newsticker.py)
+#   Name | https://...feed     one feed per line; the name is optional
+#   # at the start of a line   switches that line off
+#
+# Changes are picked up at the next refresh, no restart needed.
+
+[News]
+CBS News | https://www.cbsnews.com/latest/rss/main
+ABC News | https://abcnews.com/abcnews/topstories
+NBC News | https://feeds.nbcnews.com/nbcnews/public/news
+PBS NewsHour | https://www.pbs.org/newshour/feeds/rss/headlines
+CS Monitor | https://rss.csmonitor.com/feeds/all
+Al Jazeera | https://www.aljazeera.com/xml/rss/all.xml
+
+[News2]
+BBC World | https://feeds.bbci.co.uk/news/world/rss.xml
+Guardian World | https://www.theguardian.com/world/rss
+Guardian US | https://www.theguardian.com/us-news/rss
+NYT World | https://rss.nytimes.com/services/xml/rss/nyt/World.xml
+DW (Germany) | https://rss.dw.com/rdf/rss-en-all
+
+[Catholic]
+Vatican News | https://www.vaticannews.va/en.rss.xml
+EWTN News | https://www.ewtnnews.com/rss
+Aleteia | https://aleteia.org/feed/
+
+[Education]
+K-12 Dive | https://www.k12dive.com/feeds/news/
+Chalkbeat | https://www.chalkbeat.org/arc/outboundfeeds/rss/
+The 74 | https://www.the74million.org/feed/
+EdSource | https://edsource.org/feed/atom
+
+[Music]
+K-12 Dive | https://www.k12dive.com/feeds/news/
+Chalkbeat | https://www.chalkbeat.org/arc/outboundfeeds/rss/
+The 74 | https://www.the74million.org/feed/
+EdSource | https://edsource.org/feed/atom
+
+# ---- Folders below start switched off in the right-click Categories menu ----
+
+[Makers]
+Hackaday | https://hackaday.com/feed/
+Adafruit | http://blog.adafruit.com/feed/
+CNX Software | https://www.cnx-software.com/feed/
+Time Extension | https://www.timeextension.com/feeds/latest
