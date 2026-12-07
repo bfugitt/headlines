@@ -20,6 +20,9 @@ import sys
 import types
 import unicodedata
 
+from zoneinfo import ZoneInfo
+
+import astro
 import newsticker as n
 
 # ============================================================================
@@ -32,6 +35,8 @@ SUMMARY_CHARS = 140       # length of each one-line summary
 
 WEATHER_LOCATION = "San Diego, CA"   # "City, ST", "City, Country", or "lat,lon"
 UNITS = "F"                          # "F" or "C"
+TIDE_STATION = "auto"                # "auto" = nearest NOAA station, a station id
+                                     # like "9410170" (San Diego), or "off"
 WORLD_CITIES = ["New York", "London", "Rome", "Jerusalem", "Tokyo", "Sydney",
                 "Mexico City", "Chicago", "Paris", "Honolulu", "Manila",
                 "Rio de Janeiro", "Cairo", "Anchorage"]
@@ -144,7 +149,27 @@ def build_weather():
         t, _ = n.describe(c["code"], c["is_day"])
         world.append({"name": plain(c["name"]), "temp": num(c["temp"]), "cond": t,
                       "code": c["code"], "day": c["is_day"], "off": c["offset"]})
+    home = data["home"]
+    try:
+        tz = ZoneInfo(data["local"].get("timezone") or "UTC")
+    except Exception:
+        tz = dt.timezone.utc
+    try:
+        sky = astro.sun_moon(home["lat"], home["lon"], tz, day("sunrise", 0), day("sunset", 0))
+    except Exception as e:
+        print(f"sun and moon failed: {e}")
+        sky = {}
+    tide = None
+    if TIDE_STATION != "off":
+        try:
+            tide = astro.tides(home["lat"], home["lon"], tz, TIDE_STATION, UNITS)
+            if tide:
+                tide["station"] = plain(tide["station"])
+        except Exception as e:
+            print(f"tides failed: {e}")
+
     return {
+        "sky": sky, "tides": tide,
         "place": plain(data["home"]["name"]), "units": UNITS,
         "temp": num(cur.get("temperature_2m")), "feels": num(cur.get("apparent_temperature")),
         "cond": text, "code": cur.get("weather_code"), "day": cur.get("is_day", 1),
