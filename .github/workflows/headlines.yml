@@ -2,7 +2,7 @@ name: Build headlines
 
 on:
   schedule:
-    - cron: "*/20 * * * *"   # every 20 minutes (GitHub sometimes runs late)
+    - cron: "7,27,47 * * * *"   # every 20 minutes (GitHub sometimes runs late)
   workflow_dispatch:          # adds a "Run workflow" button on the Actions tab
   push:
     branches: [main]          # also rebuild whenever you change a file
